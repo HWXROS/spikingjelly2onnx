@@ -53,15 +53,15 @@ class SpikingSelfAttention(nn.Module):
         self.num_heads = num_heads
 
         self.proj_lif = neuron.LIFNode(tau=2.0, detach_reset=True)
-        self.q_conv = nn.Conv1d(dim, dim, kernel_size=1, stride=1, bias=True)
+        self.q_conv = nn.Conv1d(dim, dim, kernel_size=1, stride=1, bias=qkv_bias)
         self.q_bn = nn.Identity()
         self.q_lif = neuron.LIFNode(tau=2.0, detach_reset=True)
 
-        self.k_conv = nn.Conv1d(dim, dim, kernel_size=1, stride=1, bias=True)
+        self.k_conv = nn.Conv1d(dim, dim, kernel_size=1, stride=1, bias=qkv_bias)
         self.k_bn = nn.Identity()
         self.k_lif = neuron.LIFNode(tau=2.0, detach_reset=True)
 
-        self.v_conv = nn.Conv1d(dim, dim, kernel_size=1, stride=1, bias=True)
+        self.v_conv = nn.Conv1d(dim, dim, kernel_size=1, stride=1, bias=qkv_bias)
         self.v_bn = nn.Identity()
         self.v_lif = neuron.LIFNode(tau=2.0, detach_reset=True)
 
@@ -132,25 +132,25 @@ class SpikingTokenizer(nn.Module):
         self.H, self.W = self.image_size[0] // patch_size[0], self.image_size[1] // patch_size[1]
         self.num_patches = self.H * self.W
 
-        self.block0_conv = nn.Conv2d(in_channels, embed_dims // 8, kernel_size=3, stride=1, padding=1, bias=True)
+        self.block0_conv = nn.Conv2d(in_channels, embed_dims // 8, kernel_size=3, stride=1, padding=1, bias=False)
         self.block0_bn = nn.Identity()
 
         self.block1_lif = neuron.LIFNode(tau=2.0, detach_reset=True)
-        self.block1_conv = nn.Conv2d(embed_dims // 8, embed_dims // 4, kernel_size=3, stride=1, padding=1, bias=True)
+        self.block1_conv = nn.Conv2d(embed_dims // 8, embed_dims // 4, kernel_size=3, stride=1, padding=1, bias=False)
         self.block1_bn = nn.Identity()
 
         self.block2_lif = neuron.LIFNode(tau=2.0, detach_reset=True)
-        self.block2_conv = nn.Conv2d(embed_dims // 4, embed_dims // 2, kernel_size=3, stride=1, padding=1, bias=True)
+        self.block2_conv = nn.Conv2d(embed_dims // 4, embed_dims // 2, kernel_size=3, stride=1, padding=1, bias=False)
         self.block2_bn = nn.Identity()
 
         self.block3_lif = neuron.LIFNode(tau=2.0, detach_reset=True)
         self.block3_mp = nn.MaxPool2d(kernel_size=3, stride=2, padding=1, dilation=1, ceil_mode=False)
-        self.block3_conv = nn.Conv2d(embed_dims // 2, embed_dims, kernel_size=3, stride=1, padding=1, bias=True)
+        self.block3_conv = nn.Conv2d(embed_dims // 2, embed_dims, kernel_size=3, stride=1, padding=1, bias=False)
         self.block3_bn = nn.Identity()
 
         self.block4_lif = neuron.LIFNode(tau=2.0, detach_reset=True)
         self.block4_mp = nn.MaxPool2d(kernel_size=3, stride=2, padding=1, dilation=1, ceil_mode=False)
-        self.block4_conv = nn.Conv2d(embed_dims, embed_dims, kernel_size=3, stride=1, padding=1, bias=True)
+        self.block4_conv = nn.Conv2d(embed_dims, embed_dims, kernel_size=3, stride=1, padding=1, bias=False)
         self.block4_bn = nn.Identity()
 
     def forward(self, x):
