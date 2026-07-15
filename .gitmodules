@@ -1,0 +1,3 @@
+[submodule "spiking_mlir_main"]
+	path = spiking_mlir_main
+	url = git@github.com:HWXROS/spiking_mlir.git
