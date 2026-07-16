@@ -1,0 +1,6 @@
+arguments: /home/hwx/HCA/FPGA-SNN/FastHCA/build/hca-translate --hca-emit-hlsarch final.mlir -o hls_v12_new.cpp
+Current dir: /home/hwx/HCA/FPGA-SNN/spikingjelly2onnx/examples/fashion_resnet18/fashion_resnet18_result
+File verbosity level: 0
+date       time                            file:line     v| 
+2026-07-16 21:36:04.592                 Log.cpp:842   INFO| Logging to 'hca_translate.log', mode: 'w', verbosity: 0
+2026-07-16 21:36:41.974                 Log.cpp:539   INFO| atexit
