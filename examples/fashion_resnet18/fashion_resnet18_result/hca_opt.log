@@ -1,4 +1,0 @@
-arguments: /home/hwx/HCA/FPGA-SNN/FastHCA/build/hca-opt --hcaflow-pytorch-gen-arch torch2linalg.mlir -o final.mlir
-Current dir: /home/hwx/HCA/FPGA-SNN/spikingjelly2onnx/examples/fashion_resnet18/fashion_resnet18_result
-File verbosity level: -2
-date       time                            file:line     v| 

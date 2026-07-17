@@ -1,0 +1,19 @@
+# Python cache
+__pycache__/
+*.pyc
+
+# PyTorch checkpoints (weights/ 本地保留，不入 git)
+*.pth
+*.pth.tar
+*.pt
+
+# Dataset caches (examples/*/data/)
+data/
+
+# Large export products (保留在本地 result/，不入 git)
+*.onnx
+*.onnx.data
+*.mlir
+
+# Test data bins
+*.bin

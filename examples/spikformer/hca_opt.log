@@ -1,4 +1,0 @@
-arguments: /home/hwx/HCA/FPGA-SNN/FastHCA/build/hca-opt --hcaflow-pytorch-gen-arch /home/hwx/HCA/FPGA-SNN/spikingjelly2onnx/examples/spikformer/result/sf_new_linalg.mlir -o /home/hwx/HCA/FPGA-SNN/spikingjelly2onnx/examples/spikformer/result/sf_new_5.mlir
-Current dir: /home/hwx/HCA/FPGA-SNN/spikingjelly2onnx/examples/spikformer
-File verbosity level: -2
-date       time                            file:line     v| 
