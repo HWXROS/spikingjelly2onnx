@@ -1,0 +1,9 @@
+# run_pipeline.py 配置 — Fashion-ResNet18 (Fashion-MNIST)
+model: fashion_resnet18
+input_shape: [1, 96, 96]
+num_classes: 10
+t: 4
+num_images: 1
+fhca_project: fashion_resnet18_spikingmlir
+vitis_ws: vitis_ws_fashion_resnet18_v12
+conda_env: mysnn

@@ -1,0 +1,9 @@
+# run_pipeline.py 配置 — 官方 Spikingformer CIFAR-10
+model: spikingformer
+input_shape: [3, 32, 32]
+num_classes: 10
+t: 4
+num_images: 5
+fhca_project: spikingformer_official
+vitis_ws: vitis_ws_spikingformer_official
+conda_env: mysnn

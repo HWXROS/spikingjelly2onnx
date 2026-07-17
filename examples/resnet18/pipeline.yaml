@@ -1,0 +1,9 @@
+# run_pipeline.py 配置 — Spiking ResNet18 (ImageNet)
+model: resnet18
+input_shape: [3, 224, 224]
+num_classes: 1000
+t: 4
+num_images: 1
+fhca_project: resnet18
+vitis_ws: vitis_ws_resnet18_v12
+conda_env: mysnn
