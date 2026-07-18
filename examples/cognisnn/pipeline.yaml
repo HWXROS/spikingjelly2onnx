@@ -1,0 +1,10 @@
+# run_pipeline.py 配置 — CogniSNN (DVS-Gesture, RGA 随机图 SNN)
+model: cognisnn
+input_shape: [2, 128, 128]
+num_classes: 11
+t: 5
+num_images: 2
+per_step_input: true
+fhca_project: cognisnn
+vitis_ws: vitis_ws_cognisnn
+conda_env: mysnn
