@@ -1,0 +1,9 @@
+# QKFormer (CIFAR-100, fp32, single-step adapted from multi-step clock_driven)
+model: qkformer
+input_shape: [3, 32, 32]
+num_classes: 100
+t: 4
+num_images: 5
+fhca_project: qkformer_cifar100_fp32
+vitis_ws: vitis_ws_qkformer
+conda_env: mysnn

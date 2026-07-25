@@ -1,0 +1,9 @@
+# MaxFormer (CIFAR-10, single-step adapted from multi-step clock_driven)
+model: maxformer
+input_shape: [3, 32, 32]
+num_classes: 10
+t: 4
+num_images: 5
+fhca_project: maxformer
+vitis_ws: vitis_ws_maxformer
+conda_env: mysnn
